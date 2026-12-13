@@ -184,12 +184,12 @@ void changeName(char* text, int nameFlag)
 
 int CBaseEntity::GetHealth()
 {
-	return *(int*)((DWORD)this + addr->_0x000000FC);
+	return *(int*)((DWORD)this + 0x000000FC);
 }
 
 int CBaseEntity::GetTeam()
 {
-	return *(int*)((DWORD)this + addr->_0x000000F0);
+	return *(int*)((DWORD)this + 0x000000F0);
 }
 
 bool CBaseEntity::IsEnemy()
@@ -204,7 +204,7 @@ bool CBaseEntity::m_bIsScoped()
 
 int CBaseEntity::GetFlags()
 {
-	return *(int*)((DWORD)this + addr->_0x00000100);
+	return *(int*)((DWORD)this + 0x00000100);
 }
 
 QAngle CBaseEntity::GetPunch()
@@ -214,17 +214,17 @@ QAngle CBaseEntity::GetPunch()
 
 bool CBaseEntity::GetDormant()
 {
-	return *(bool*)((DWORD)this + addr->_0x000000E9);
+	return *(bool*)((DWORD)this + 0x000000E9);
 }
 
 float CBaseEntity::GetCurTime()
 {
-	return *(float*)((DWORD)this + addr->_0x000016B0);
+	return *(float*)((DWORD)this + 0x000016B0);
 }
 
 bool CBaseEntity::GetAlive()
 {
-	return (bool)(*(int*)((DWORD)this + addr->_0x0000025B) == 0);
+	return (bool)(*(int*)((DWORD)this + 0x0000025B) == 0);
 }
 
 #define VectorSubtract(a,b,c) ((c)[0]=(a)[0]-(b)[0],(c)[1]=(a)[1]-(b)[1],(c)[2]=(a)[2]-(b)[2])
@@ -241,7 +241,7 @@ Vector CBaseEntity::GetVelocity()
 
 int CBaseEntity::GetTickBase()
 {
-	return *(DWORD *)(this + (addr->_0x00001294 + addr->_0x000016B0));
+	return *(DWORD *)(this + (0x00001294 + 0x000016B0));
 }
 
 inline Vector ExtrapolateTick(Vector p0, Vector v0)
@@ -256,22 +256,87 @@ Vector CBaseEntity::GetPredicted(Vector p0)
 
 bool CBaseEntity::HasHelmet()
 {
-	return *(bool*)((DWORD)this + addr->_0x00001CB4);
+	return *(bool*)((DWORD)this + 0x00001CB4);
 }
 
 int CBaseEntity::GetArmor()
 {
-	return *(int*)((DWORD)this + addr->_0x00001CBC);
+	return *(int*)((DWORD)this + 0x00001CBC);
+}
+
+const char* CBaseEntity::GetActiveWeapon() {
+	DWORD hWeapon = *(DWORD*)((DWORD)this + 0x000011F4); // m_hActiveWeapon (DT_BaseCombatCharacter)
+	if (hWeapon == 0xFFFFFFFF) return ""; // invalid handle
+
+	CBaseEntity* weapon = g_EntityList->GetClientEntityFromHandle(hWeapon);
+	if (!weapon) return "";
+
+	typedef int(*GetWeaponID_t)(CBaseEntity*);
+	GetWeaponID_t GetWeaponID = (*(GetWeaponID_t**)weapon)[380];
+	//return GetWeaponID(weapon);
+	
+	switch (GetWeaponID(weapon)) {
+	case 1:  return "Desert Eagle";
+	case 2:  return "Dual Berettas";
+	case 3:  return "Five-SeveN";
+	case 4:  return "Glock-18";
+	case 5:  return "P228";
+	case 6:  return "USP";
+	case 7:  return "AK-47";
+	case 8:  return "AUG";
+	case 9:  return "AWP";
+	case 10: return "FAMAS";
+	case 11: return "G3SG1";
+	case 12: return "Galil";
+	case 13: return "Galil AR";
+	case 14: return "M249";
+	case 15: return "M3";
+	case 16: return "M4A1";
+	case 17: return "MAC-10";
+	case 18: return "MP5 Navy";
+	case 19: return "P90";
+	case 20: return "Scout";
+	case 21: return "SG 550";
+	case 22: return "SG 552";
+	case 23: return "TMP";
+	case 24: return "UMP-45";
+	case 25: return "XM1014";
+	case 26: return "PP-Bizon";
+	case 27: return "MAG-7";
+	case 28: return "Negev";
+	case 29: return "Sawed-Off";
+	case 30: return "Tec-9";
+	case 31: return "Zeus x27";
+	case 32: return "P2000";
+	case 33: return "MP7";
+	case 34: return "MP9";
+	case 35: return "Nova";
+	case 36: return "P250";
+	case 37: return "SCAR-17";
+	case 38: return "SCAR-20";
+	case 39: return "SG 553";
+	case 40: return "SSG 08";
+	case 41: return "Knife";
+	case 42: return "Knife";
+	case 43: return "Flashbang";
+	case 44: return "HE Grenade";
+	case 45: return "Smoke Grenade";
+	case 46: return "Molotov";
+	case 47: return "Decoy";
+	case 48: return "Incendiary";
+	case 49: return "C4";
+	default: return "";
+	}
 }
 
 Vector CBaseEntity::GetOrigin()
 {
-	return *(Vector*)((DWORD)this + addr->_0x000000AC);
+	return *(Vector*)((DWORD)this + 0x000000AC);
 }
 
 model_t* GetModel(CBaseEntity* Entity)
 {
-	return *(model_t**)((DWORD)Entity + addr->_0x00001AEC);
+	return *(model_t**)((DWORD)Entity + 0x00001AEC);
 }
 
 QAngle CBaseEntity::GetViewAngles()
@@ -282,7 +347,7 @@ QAngle CBaseEntity::GetViewAngles()
 Vector CBaseEntity::GetEyePosition()
 {
 	Vector origin = this->GetOrigin();
-	Vector offset = *(Vector*)((DWORD)this + addr->_0x00000104);
+	Vector offset = *(Vector*)((DWORD)this + 0x00000104);
 
 	return (origin + offset);
 }
@@ -292,22 +357,6 @@ player_info_t CBaseEntity::GetPlayerInfo()
 	player_info_t pinfo;
 	getPlayerInfo_f(VEngineClient013, (int)this, &pinfo);
 	return pinfo;
-}
-
-void HealthBar(Vector bot, Vector top, float health)
-{
-	float h = (bot.y - top.y);
-	float offset = (h / 4.f) + 5;
-	float w = h / 64.f;
-
-	UINT hp = h - (UINT)((h * health) / 100);
-
-	int Red = 255 - (health * 2.55);
-	int Green = health * 2.55;
-
-	DrawRect((top.x - offset) - 1, top.y - 1, 3, h + 2, 0x000000FF);
-
-	DrawLineWithColor((top.x - offset), top.y + hp, (top.x - offset), top.y + h, createRGBA(Red, Green, 0, 255));
 }
 
 Vector vectoangles(Vector Angles)
@@ -359,6 +408,14 @@ const wchar_t *GetWC(const char *c)
 	return wc;
 }
 
+void GetTextSize(const char* text, int font, int& width, int& height)
+{
+	width = 0;
+	height = 0;
+	if (!text || !*text) return;
+	GetTextSize_f(VGUI_Surface031, font, GetWC(text), &width, &height);
+}
+
 // Current bone matrix offset
 #define BONE_MATRIX_OFFSET DWORD(0xA04)
 
@@ -407,120 +464,41 @@ ICollideable* GetCollideable(int Entety)
 	return (ICollideable*)((DWORD)(Entety + 0x00000310));
 }
 
-bool GetBox(CBaseEntity* pEntity, float &x, float &y, float &w, float &h)
-{
-	// Variables
-	Vector  vOrigin, min, max, sMin, sMax, sOrigin,
-		flb, brt, blb, frt, frb, brb, blt, flt;
-	float left, top, right, bottom;
-
-	// Get the locations
-	vOrigin = pEntity->GetOrigin();
-	min = GetCollideable((int)pEntity)->OBBMins() + vOrigin;
-	max = GetCollideable((int)pEntity)->OBBMaxs() + vOrigin;
-
-	// Points of a 3d bounding box
-	Vector points[] = { Vector(min.x, min.y, min.z),
-		Vector(min.x, max.y, min.z),
-		Vector(max.x, max.y, min.z),
-		Vector(max.x, min.y, min.z),
-		Vector(max.x, max.y, max.z),
-		Vector(min.x, max.y, max.z),
-		Vector(min.x, min.y, max.z),
-		Vector(max.x, min.y, max.z) };
-
-	// Get screen positions
-	if (!WorldToScreen(points[3], flb) || !WorldToScreen(points[5], brt)
-		|| !WorldToScreen(points[0], blb) || !WorldToScreen(points[4], frt)
-		|| !WorldToScreen(points[2], frb) || !WorldToScreen(points[1], brb)
-		|| !WorldToScreen(points[6], blt) || !WorldToScreen(points[7], flt))
-		return false;
-
-	// Put them in an array (maybe start them off in one later for speed?)
-	Vector arr[] = { flb, brt, blb, frt, frb, brb, blt, flt };
-
-	// Init this shit
-	left = flb.x;
-	top = flb.y;
-	right = flb.x;
-	bottom = flb.y;
-
-	// Find the bounding corners for our box
-	for (int i = 1; i < 8; i++)
-	{
-		if (left > arr[i].x)
-			left = arr[i].x;
-		if (bottom < arr[i].y)
-			bottom = arr[i].y;
-		if (right < arr[i].x)
-			right = arr[i].x;
-		if (top > arr[i].y)
-			top = arr[i].y;
-	}
-
-	// Width / height
-	x = left;
-	y = top;
-	w = right - left;
-	h = bottom - top;
-
-	return true;
-}
-
-void Draw3DBox(int client, CBaseEntity* Entity, int col)
-{
-	IClientNetworkable* pNetworkable = g_EntityList->GetClientNetworkable(client);
-	IClientUnknown* pUnknown = pNetworkable->GetIClientUnknown();
-
-	ICollideable* coll = GetCollideable((int)Entity);
-
-	int iScreenWidth, iScreenHeight;
-	GetScreenSize(&iScreenWidth, &iScreenHeight);
-
-	Vector min = coll->OBBMins();
-	Vector max = coll->OBBMaxs();
-
-	Vector corners[8] =
-	{
-	Vector(min.x,min.y,min.z),
-	Vector(min.x,max.y,min.z),
-	Vector(max.x,max.y,min.z),
-	Vector(max.x,min.y,min.z),
-	Vector(min.x,min.y,max.z),
-	Vector(min.x,max.y,max.z),
-	Vector(max.x,max.y,max.z),
-	Vector(max.x,min.y,max.z)
-	};
-
-	float ang = Entity->GetViewAngles().y;
-
-	for (int i = 0; i <= 7; i++) corners[i].Rotate2D(ang); Vector _corners[8]; for (int i = 0; i <= 7; i++) WorldToScreen(Entity->GetOrigin() + corners[i], _corners[i]);
-
-	int x1 = iScreenWidth * 2, y1 = iScreenHeight * 2, x2 = -iScreenWidth, y2 = -iScreenHeight;
-
-	for (int i = 1; i <= 4; i++) {
-		DrawLineWithColor((int)(_corners[i - 1].x), (int)(_corners[i - 1].y), (int)(_corners[i % 4].x), (int)(_corners[i % 4].y), col); DrawLineWithColor((int)(_corners[i - 1].x), (int)(_corners[i - 1].y), (int)(_corners[i + 3].x), (int)(_corners[i + 3].y), col); DrawLineWithColor((int)(_corners[i + 3].x), (int)(_corners[i + 3].y), (int)(_corners[i % 4 + 4].x), (int)(_corners[i % 4 + 4].y), col);
-	}
-}
-
 void DrawEntity(CBaseEntity* entity, int color)
 {
 	float x, y, w, h;
 	if (GetBox(entity, x, y, w, h))
 	{
-		PlayerBox(x, y, w, h, color);
-		float health = entity->GetHealth();
-		float maxHealth = 100;
-		float offset = (h / 4.f) + 5;
+		if (b2DBoxes)
+			PlayerBox(x, y, w, h, color);
 
-		UINT hp = h - (UINT)((h * health) / (maxHealth));
+		if (bDrawHealth) 			
+		{
+			float health = entity->GetHealth();
+			float maxHealth = 100;
+			float offset = (h / 4.f) + 5;
 
-		int Red = 255 - (health * 2.55);
-		int Green = health * 2.55;
+			UINT hp = h - (UINT)((h * health) / (maxHealth));
 
-		DrawRect((x - 5) - 1, y - 1, 3, h + 2, 0x000000FF);
+			int Red = 255 - (health * 2.55);
+			int Green = health * 2.55;
 
-		DrawLineWithColor(x - 5, y + hp, (x - 5), y + h, createRGBA(Red, Green, 0, 255));
+			DrawRect((x - 5) - 1, y - 1, 3, h + 2, 0x000000FF);
+			DrawLineWithColor(x - 5, y + hp, (x - 5), y + h, createRGBA(Red, Green, 0, 255));
+		}
+		
+		if (bDrawArmor) 		
+		{
+			float armor = entity->GetArmor();
+			float maxArmor = 100;
+
+			UINT ap = w - (UINT)((w * armor) / (maxArmor));
+
+			int blue = armor * 2.55;
+
+			DrawRect(x - 1, (y + h + 5) - 1, w + 2, 3, 0x000000FF);
+			DrawLineWithColor(x, y + h + 5, x + (w - ap), y + h + 5, createRGBA(0, 0, blue, 255));
+		}
 	}
 }
 
@@ -579,7 +557,7 @@ float menuColor = 0;
 
 
 void renderMenu() {
-	menuColor = createRGBA(44, 143, 237, 0x91);
+	menuColor = createRGBA(255, 0, 0, 155);
 
 	if (MenuVars.isOpen) {
 		int CurrentMenu = MenuVars.currentMenu,
@@ -593,7 +571,7 @@ void renderMenu() {
 		DrawRectWithBorder(MENU_X, MENU_Y, MENU_WIDTH, MENU_HEIGHT, 3, 0x00000091, menuColor);
 
 		//Draw Menu Title
-		DrawText(GetWC(MenuVars.Menu_Title[CurrentMenu]), addr->_0x000000B8, MENU_X + 10, MENU_Y + 10, 0x2C, 0x8F, 0xED, 0xFF, false);
+		DrawText(GetWC(MenuVars.Menu_Title[CurrentMenu]), 0x000000B8, MENU_X + 10, MENU_Y + 10, 255, 0, 0, 255, false);
 
 		//Draw Menu Text
 		for (int i = 0; i < MaxOption; i++)
@@ -607,17 +585,20 @@ void renderMenu() {
 					DrawRect(MENU_X + 3, menuText_y, MENU_WIDTH - 6, TEXT_ADDITIVE, menuColor);
 				}
 				if (!MenuVars.Option_Toggle[CurrentMenu][i] != NULL)
-					DrawText(GetWC(MenuVars.Option_Text[CurrentMenu][i]), addr->_0x000000B7, MENU_X + 10, menuText_y, 0xFF, 0xFF, 0xFF, 0xFF, false);
+					DrawText(GetWC(MenuVars.Option_Text[CurrentMenu][i]), 0x000000B7, MENU_X + 10, menuText_y, 0xFF, 0xFF, 0xFF, 0xFF, false);
 				else
 				{
-					DrawText(GetWC(MenuVars.Option_Text[CurrentMenu][i]), addr->_0x000000B7, MENU_X + 10, menuText_y, 0xFF, 0xFF, 0xFF, 0xFF, false);
+					DrawText(GetWC(MenuVars.Option_Text[CurrentMenu][i]), 0x000000B7, MENU_X + 10, menuText_y, 0xFF, 0xFF, 0xFF, 0xFF, false);
 					*MenuVars.Option_Toggle[CurrentMenu][i] ? drawCheckBox(MENU_X + 180, menuText_y + 2.2, 0x00FF00FF, 0x000000FF, true) : drawCheckBox(MENU_X + 180, menuText_y + 2.2, 0x00FF00FF, 0x000000FF, false);
 				}
 			}
 		}
 	}
-	DrawTextWithBG("xbOnline Cheats Beta v1.1", 0xB7, 1100, 10, 0x2C, 0x8F, 0xED, 0xFF, false, menuColor);
-	DrawTextWithBG(MenuVars.isOpen ? "Press B to close" : "Press DPAD UP & RS to open", 0xB7, 15, 695, 0x2C, 0x8F, 0xED, 0xFF, false, menuColor);
+	int ww, wh;
+	GetTextSize("xbOffline CS:GO Offhost", 0xB7, ww, wh);
+	DrawTextWithBG("xbOffline CS:GO Offhost", 0xB7, 1270 - ww, 10, 255, 0, 0, 255, false, menuColor);
+
+	DrawTextWithBG(MenuVars.isOpen ? "Press B to close" : "Press DPAD UP & RS to open", 0xB7, 15, 695, 255, 0, 0, 255, false, menuColor);
 }
 
 const char* GetEntityName(int WeaponID) {

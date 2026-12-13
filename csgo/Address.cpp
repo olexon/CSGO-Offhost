@@ -1,7 +1,5 @@
 #include "csgo.h"
 
-csgo_addr_offhost_s* addr;
-
 int VEngineClient013;
 int VGUI_Surface031;
 int VClientEntityList003;
@@ -66,33 +64,33 @@ void(*PopulateVtables)(int* VEngineClient013, int* VGUI_Surface031, int* VClient
 
 void SetViewAngles_f_Real(int pVEngineClient013, QAngle &angles)
 {
-	void(*SetViewAngles)(int pVEngineClient013, QAngle &angles) = (void(*)(int, QAngle&))addr->_0x8693BB40;
+	void(*SetViewAngles)(int pVEngineClient013, QAngle &angles) = (void(*)(int, QAngle&))0x8693BB40;
 	return SetViewAngles(pVEngineClient013, angles);
 }
 
 void GetViewAngles_f_Real(int pVEngineClient013, QAngle &angles)
 {
-	void(*GetViewAngles)(int pVEngineClient013, QAngle &angles) = (void(*)(int, QAngle&))addr->_0x8693BAF0;
+	void(*GetViewAngles)(int pVEngineClient013, QAngle &angles) = (void(*)(int, QAngle&))0x8693BAF0;
 	return GetViewAngles(pVEngineClient013, angles);
 }
 
 CUserCmd GetUserCmd_f_Real(int pCCInputAddr, int nSlot, int sequence_number)
 {
-	CUserCmd(*GetUserCmd)(int pCCInputAddr, int nSlot, int sequence_number) = (CUserCmd(*)(int, int, int))addr->_0x88268EB0;
+	CUserCmd(*GetUserCmd)(int pCCInputAddr, int nSlot, int sequence_number) = (CUserCmd(*)(int, int, int))0x88268EB0;
 
 	return GetUserCmd(pCCInputAddr, nSlot, sequence_number);
 }
 
 void DrawModelExecute_f_Real(int pCModelRender, void* ctx, void* state, ModelRenderInfo_t& pInfo, matrix3x4_t* pCustomBoneToWorld)
 {
-	void(*DrawModelExecute)(int pCModelRender, void* ctx, void* state, ModelRenderInfo_t& pInfo, matrix3x4_t* pCustomBoneToWorld) = (void(*)(int, void*, void*, ModelRenderInfo_t&, matrix3x4_t*))addr->_0x8699C368;
+	void(*DrawModelExecute)(int pCModelRender, void* ctx, void* state, ModelRenderInfo_t& pInfo, matrix3x4_t* pCustomBoneToWorld) = (void(*)(int, void*, void*, ModelRenderInfo_t&, matrix3x4_t*))0x8699C368;
 	return DrawModelExecute(pCModelRender, ctx, state, pInfo, pCustomBoneToWorld);
 }
 
 
 VMatrix& WorldToScreenMatrix_f_Real(int pVEngineClient013)
 {
-	VMatrix&(*WorldToScreenMatrix_f)(int pVEngineClient013) = (VMatrix&(*)(int pVEngineClient013))addr->_0x869399F0;
+	VMatrix&(*WorldToScreenMatrix_f)(int pVEngineClient013) = (VMatrix&(*)(int pVEngineClient013))0x869399F0;
 	return WorldToScreenMatrix_f(pVEngineClient013);
 }
 
@@ -109,142 +107,142 @@ extern "C"
 
 int GetLocalClientNumber_f_Real(int SomeStructure)
 {
-	int(*GetLocalClientNumber_f)(int SomeStructure) = (int(*)(int SomeStructure))addr->_0x86939560;
+	int(*GetLocalClientNumber_f)(int SomeStructure) = (int(*)(int SomeStructure))0x86939560;
 	return GetLocalClientNumber_f(SomeStructure);
 }
 
 int GetScreenSize_f_Real(int pVEngineClient013, int* width, int* height)
 {
-	int(*GetScreenSize_f)(int pVEngineClient013, int* width, int* height) = (int(*)(int pVEngineClient013, int* width, int* height))addr->_0x8693C8A0;
+	int(*GetScreenSize_f)(int pVEngineClient013, int* width, int* height) = (int(*)(int pVEngineClient013, int* width, int* height))0x8693C8A0;
 	return GetScreenSize_f(pVEngineClient013, width, height);
 }
 
 int GetClientEntity_f_Real(int SomeStructure, int clientID)
 {
-	int(*GetClientEntity_f)(int SomeStructure, int clientID) = (int(*)(int SomeStructure, int clientID))addr->_0x881DB410;
+	int(*GetClientEntity_f)(int SomeStructure, int clientID) = (int(*)(int SomeStructure, int clientID))0x881DB410;
 	return GetClientEntity_f(SomeStructure, clientID);
 }
 
 int GetHighestEntityIndex_f_Real(int  SomeStructure)
 {
-	int(*GetHighestEntityIndex_f)(int SomeStructure) = (int(*)(int SomeStructure))addr->_0x8847d140;
+	int(*GetHighestEntityIndex_f)(int SomeStructure) = (int(*)(int SomeStructure))0x8847d140;
 	return GetHighestEntityIndex_f(SomeStructure);
 }
 
 int isInGame_f_Real(int pVEngineClient013)
 {
-	int(*isInGame_f)(int pVEngineClient013) = (int(*)(int pVEngineClient013))addr->_0x868C7C28;
+	int(*isInGame_f)(int pVEngineClient013) = (int(*)(int pVEngineClient013))0x868C7C28;
 	return isInGame_f(pVEngineClient013);
 }
 
 int getPlayerInfo_f_Real(int pVEngineClient013, int id, player_info_t* info)
 {
-	int(*getPlayerInfo)(int pVEngineClient013, int id, player_info_t* info) = (int(*)(int pVEngineClient013, int id, player_info_t* info))addr->_0x8693C200;
+	int(*getPlayerInfo)(int pVEngineClient013, int id, player_info_t* info) = (int(*)(int pVEngineClient013, int id, player_info_t* info))0x8693C200;
 
 	return getPlayerInfo(pVEngineClient013, id, info);
 }
 
 void DrawShader_f_Real(int pVGUI_Surface031, int x1, int y1, int x2, int y2)
 {
-	void(*DrawShader)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))addr->_0x85C4A340;
+	void(*DrawShader)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))0x85C4A340;
 
 	return DrawShader(pVGUI_Surface031, x1, y1, x2, y2);
 }
 
 void DrawLine_f_Real(int pVGUI_Surface031, int x1, int y1, int x2, int y2)
 {
-	void(*DrawLine)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))addr->_0x85C49430;
+	void(*DrawLine)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))0x85C49430;
 
 	return DrawLine(pVGUI_Surface031, x1, y1, x2, y2);
 }
 
 void DrawSetColor_f_Real(int pVGUI_Surface031, int RGBA)
 {
-	void(*DrawSetColor)(int pVGUI_Surface031, int RGBA) = (void(*)(int pVGUI_Surface031, int RGBA))addr->_0x85C44A08;
+	void(*DrawSetColor)(int pVGUI_Surface031, int RGBA) = (void(*)(int pVGUI_Surface031, int RGBA))0x85C44A08;
 
 	return DrawSetColor(pVGUI_Surface031, RGBA);
 }
 
 void DrawSetTextColor_f_Real(int pVGUI_Surface031, int r, int g, int b, int a)
 {
-	void(*DrawSetTextColor)(int pVGUI_Surface031, int r, int g, int b, int a) = (void(*)(int pVGUI_Surface031, int r, int g, int b, int a))addr->_0x85C45C40;
+	void(*DrawSetTextColor)(int pVGUI_Surface031, int r, int g, int b, int a) = (void(*)(int pVGUI_Surface031, int r, int g, int b, int a))0x85C45C40;
 	return DrawSetTextColor(pVGUI_Surface031, r, g, b, a);
 }
 
 void DrawSetTextPos_f_Real(int pVGUI_Surface031, int x, int y)
 {
-	void(*DrawSetTextPos)(int pVGUI_Surface031, int x, int y) = (void(*)(int pVGUI_Surface031, int x, int y))addr->_0x85C45D78;
+	void(*DrawSetTextPos)(int pVGUI_Surface031, int x, int y) = (void(*)(int pVGUI_Surface031, int x, int y))0x85C45D78;
 	return DrawSetTextPos(pVGUI_Surface031, x, y);;
 }
 
 void DrawSetTextFont_f_Real(int pVGUI_Surface031, int font)
 {
-	void(*DrawSetTextFont)(int pVGUI_Surface031, int font) = (void(*)(int pVGUI_Surface031, int font))addr->_0x85C45C38;
+	void(*DrawSetTextFont)(int pVGUI_Surface031, int font) = (void(*)(int pVGUI_Surface031, int font))0x85C45C38;
 	return DrawSetTextFont(pVGUI_Surface031, font);
 }
 
 void DrawPrintText_f_Real(int pVGUI_Surface031, const wchar_t *text, int textLen, int drawType)
 {
-	void(*DrawPrintText)(int pVGUI_Surface031, const wchar_t *text, int textLen, int drawType) = (void(*)(int pVGUI_Surface031, const wchar_t *text, int textLen, int drawType))addr->_0x85c4c430;
+	void(*DrawPrintText)(int pVGUI_Surface031, const wchar_t *text, int textLen, int drawType) = (void(*)(int pVGUI_Surface031, const wchar_t *text, int textLen, int drawType))0x85c4c430;
 	return DrawPrintText(pVGUI_Surface031, text, textLen, drawType);
 }
 
 void DrawOutlinedRect_f_Real(int pVGUI_Surface031, int x1, int y1, int x2, int y2)
 {
-	void(*DrawOutlinedRect)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))addr->_0x85C44C78;
+	void(*DrawOutlinedRect)(int pVGUI_Surface031, int x1, int y1, int x2, int y2) = (void(*)(int pVGUI_Surface031, int x1, int y1, int x2, int y2))0x85C44C78;
 	return DrawOutlinedRect(pVGUI_Surface031, x1, y1, x2, y2);
 }
 
 int GetFontName_f_Real(int pVGUI_Surface031, unsigned int font)
 {
-	int(*GetFontName)(int pVGUI_Surface031, unsigned int font) = (int(*)(int, unsigned int))addr->_0x85C45BD8;
+	int(*GetFontName)(int pVGUI_Surface031, unsigned int font) = (int(*)(int, unsigned int))0x85C45BD8;
 	return GetFontName(pVGUI_Surface031, font);
 }
 
 
 bool setupBones_f_Real(int hax, matrix3x4_t* pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime)
 {
-	bool(*setupBones)(int hax, matrix3x4_t* pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime) = (bool(*)(int, matrix3x4_t*, int, int, float))addr->_0x881477C0;
+	bool(*setupBones)(int hax, matrix3x4_t* pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime) = (bool(*)(int, matrix3x4_t*, int, int, float))0x881477C0;
 
 	return setupBones(hax, pBoneToWorldOut, nMaxBones, boneMask, currentTime);
 }
 
 void GetTextSize_f_Real(int pVGUI_Surface031, int font, const wchar_t *text, int* wide, int* tall)
 {
-	void(*GetTextSize)(int pVGUI_Surface031, int font, const wchar_t *text, int* wide, int* tall) = (void(*)(int, int, const wchar_t*, int*, int*))addr->_0x85C45B50;
+	void(*GetTextSize)(int pVGUI_Surface031, int font, const wchar_t *text, int* wide, int* tall) = (void(*)(int, int, const wchar_t*, int*, int*))0x85C45B50;
 	return GetTextSize(pVGUI_Surface031, font, text, wide, tall);
 }
 
 void Cbuf_AddText_f_Real(int unk, char* cmd, int localClientNum)
 {
-	void(*Cbuf_AddText)(int unk, char* cmd, int localClientNum) = (void(*)(int, char*, int))addr->_0x86A1A330;
+	void(*Cbuf_AddText)(int unk, char* cmd, int localClientNum) = (void(*)(int, char*, int))0x86A1A330;
 	return Cbuf_AddText(unk, cmd, localClientNum);
 
 }
 
 void SetColorModulation_f_Real(int pCVRenderView, int blend)
 {
-	void(*SetColorModulation)(int pCVRenderView, int blend) = (void(*)(int, int))addr->_0x869D7170;
+	void(*SetColorModulation)(int pCVRenderView, int blend) = (void(*)(int, int))0x869D7170;
 	return SetColorModulation(pCVRenderView, blend);
 }
 
 void ForcedMaterialOverride_f_Real(int pCModelRenderAddr, IMaterial* mat)
 {
-	void(*ForcedMaterialOverride)(int pCModelRenderAddr, IMaterial* mat) = (void(*)(int, IMaterial*))addr->_0x86990738;
+	void(*ForcedMaterialOverride)(int pCModelRenderAddr, IMaterial* mat) = (void(*)(int, IMaterial*))0x86990738;
 	return ForcedMaterialOverride(pCModelRenderAddr, mat);
 
 }
 
 void PopulateVtables_Real(int* VEngineClient013, int* VGUI_Surface031, int* VClientEntityList003, int* CCInputAddr, int* ClientModeAddr, int* CModelRenderAddr, int* CVRenderViewAddr, int*  KeyValuesAddr)
 {
-	*VEngineClient013 = addr->_0x86C54178;
-	*VGUI_Surface031 = addr->_0x85D05BBC;
-	*VClientEntityList003 = addr->_0x886FC164;
-	*CCInputAddr = addr->_0x887302D0;
-	*ClientModeAddr = addr->_0x88729A10;
-	*CModelRenderAddr = addr->_0x86E196C8;
-	*CVRenderViewAddr = addr->_0x86C574BC;
-	*KeyValuesAddr = addr->_0x886DA354;
+	*VEngineClient013 = 0x86C54178;
+	*VGUI_Surface031 = 0x85D05BBC;
+	*VClientEntityList003 = 0x886FC164;
+	*CCInputAddr = 0x887302D0;
+	*ClientModeAddr = 0x88729A10;
+	*CModelRenderAddr = 0x86E196C8;
+	*CVRenderViewAddr = 0x86C574BC;
+	*KeyValuesAddr = 0x886DA354;
 }
 
 void DrawLineWithColor_Real(int x0, int y0, int x1, int y1, int col)
@@ -489,11 +487,6 @@ void LoadAddresses()
 	DrawTextWithBG = (void(*)(const char *text, int fontName, float x, float y, int r, int g, int b, int a, bool centered, float menuColor))DrawTextWithBG_Real;
 	PopulateVtables = (void(*)(int* VEngineClient013, int* VGUI_Surface031, int* VClientEntityList003, int* CCInputAddr, int* ClientModeAddr, int* CModelRenderAddr, int* CVRenderViewAddr, int*  KeyValuesAddr))PopulateVtables_Real;
 	XNotify = (void(*)(wchar_t*))XNotify_Real;
-
-	addr = new csgo_addr_offhost_s;
-
-	addr->SetAddress();
-
 #else
 
 	GAME_ADDRESS_TRANSFER_CSGO* Game_Functions = (GAME_ADDRESS_TRANSFER_CSGO*)ReverseInt(HVGetVersionsPeekDWORD(0x800001000000BEE0));

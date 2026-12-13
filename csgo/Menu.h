@@ -1,7 +1,7 @@
 #pragma once
 
 extern bool bAimbot;
-extern bool bAutoAim;
+extern bool bAutoShoot;
 extern bool bAimkey;
 extern bool ESPStatus;
 extern bool bSpinbot;
@@ -12,13 +12,17 @@ extern bool bNames;
 extern bool b2DBoxes;
 extern bool bSnaplines;
 extern bool bSkeleton;
+extern bool bActiveWeapon;
 extern bool bShowImpacts;
 extern bool bDrawWireframe;
 extern bool bDisableFog;
 extern bool bCollideWireframe;
 extern bool bDrawRenderBoxes;
 extern bool bEntityESP;
-extern bool b3DBoxes;
+extern bool bDrawHealth;
+extern bool bDrawArmor;
+extern bool bTeamCheck;
+extern bool bEngineRadar;
 
 struct Vars
 {

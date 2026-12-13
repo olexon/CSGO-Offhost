@@ -23,7 +23,7 @@ void mainThread()
 	//Sleep(10000);
 	LoadAddresses();
 
-	XNotify(L"xbOnline CSGO Cheats Loaded!\nDeveloped by Blasts Mods");
+	XNotify(L"Hake loaded! :3");
 
 	PopulateVtables(&VEngineClient013,
 		&VGUI_Surface031,

@@ -5,10 +5,9 @@ int MenuIndex = 0;
 
 bool bAimbot = false;
 bool bAimkey = false;
-bool bAutoAim = false;
+bool bAutoShoot = false;
 bool ESPStatus = false;
 bool b2DBoxes = false;
-bool b3DBoxes = false;
 bool bSnaplines = false;
 bool bSpinbot = false;
 bool bCompensateRecoil = false;
@@ -16,12 +15,17 @@ bool bPrioritized[30] = { 0 };
 bool bBhop = false;
 bool bNames = false;
 bool bSkeleton = false;
+bool bActiveWeapon = false;
 bool bEntityESP = false;
 bool bShowImpacts = false;
 bool bDrawWireframe = false;
 bool bDisableFog = false;
 bool bCollideWireframe = false;
 bool bDrawRenderBoxes = false;
+bool bDrawHealth = false;
+bool bDrawArmor = false;
+bool bTeamCheck = false;
+bool bEngineRadar = false;
 
 void addMenu(const char* Name, int Index, int Previous = -1)
 {
@@ -102,65 +106,60 @@ void updateCvar(int cvar)
 		*(int*)0x886BEA04 = bCollideWireframe ? 1 : 0;
 }
 
-void setBoxes3D()
-{
-	b2DBoxes = false;
-}
-
-void setBoxes2D()
-{
-	b3DBoxes = false;
-}
-
 void setupMenu() {
-	addMenu("CSGO Menu", MAIN);
-	addOption("Aimbot Menu", NULL, openSub, AIMBOT);
-	addOption("ESP Menu", NULL, openSub, ESP);
-	addOption("Say Menu", NULL, openSub, SAY);
-	addOption("Name Menu", NULL, openSub, NAMES);
-	addOption("Misc Features", NULL, openSub, MISC);
+	addMenu("xbOffline", MAIN);
+	addOption("Aimbot", NULL, openSub, AIMBOT);
+	addOption("Visuals", NULL, openSub, ESP);
+	addOption("Misc", NULL, openSub, MISC);
+	addOption("Say", NULL, openSub, SAY);
+	addOption("Namechanger", NULL, openSub, NAMES);
 	//addOption("Client List", NULL, openSub, CLIENTS);
 
-	addMenu("Aimbot Menu", AIMBOT, 0);
+	addMenu("Aimbot", AIMBOT, 0);
 	addOption("Aimbot Status", &bAimbot);
 	addOption("Aimkey (LT)", &bAimkey);
-	addOption("Auto Aim", &bAutoAim);
+	addOption("Auto Shoot", &bAutoShoot);
 	addOption("Compensate Recoil", &bCompensateRecoil);
-	addOption("Auto BHop", &bBhop);
 
-	addMenu("ESP Menu", ESP, 0);
-	addOption("ESP Status", &ESPStatus);
+	addMenu("Visuals", ESP, 0);
+	addOption("ESP Master Switch", &ESPStatus);
+	addOption("Ignore Teammates", &bTeamCheck);
 	addOption("Draw Names", &bNames);
-	addOption("Draw 2D Boxes", &b2DBoxes, setBoxes2D);
-	addOption("Draw 3D Boxes", &b3DBoxes, setBoxes3D);
+	addOption("Draw Boxes", &b2DBoxes);
+	addOption("Draw Health", &bDrawHealth);
+	addOption("Draw Armor", &bDrawArmor);
 	addOption("Draw Snaplines", &bSnaplines);
 	addOption("Draw Bones", &bSkeleton);
+	addOption("Draw Active Weapon", &bActiveWeapon);
 	addOption("Draw Entities", &bEntityESP);
+	addOption("Engine Radar", &bEngineRadar);
 
-	addMenu("Say Menu", SAY, 0);
-	addOption("Visit xbOnline", NULL, Say, (int)"Visit xbOnline.live for the best cheats!", 0);
-	addOption("Rekt", NULL, Say, (int)"You just got rekt", 0);
-	addOption("Report Me", NULL, Say, (int)"Report me pls, it gives me pleasure <3", 0);
-	addOption("It's only game", NULL, Say, (int)"It's only a game, why you heff to be mad?", 0);
-	addOption("I'm not cheating", NULL, Say, (int)"I'm not cheating", 0);
-	addOption("Meme", NULL, Say, (int)"Blasts Mods has a small pepe :(", 0);
-	addOption("Custom Entry", NULL, Say, 0, 1);
-
-	addMenu("Name Menu", NAMES, 0);
-	addOption("xbOnline.live", NULL, changeName, (int)"xbOnline.live", 0);
-	addOption("You got rekt", NULL, changeName, (int)"You got rekt", 0);
-	addOption("Lord Gaben", NULL, changeName, (int)"Lord Gaben", 0);
-	addOption("Subscribe to PewDiePie", NULL, changeName, (int)"Subscribe to PewDiePie", 0);
-	addOption("Your Gamertag", NULL, changeName, 0, 1);
-	addOption("Custom Entry", NULL, changeName, 0, 2);
-
-	addMenu("Misc Menu", MISC, 0);
+	addMenu("Misc", MISC, 0);
+	addOption("Auto BHop", &bBhop);
 	addOption("FOV <64>", NULL, updateCvar, FOV);
 	addOption("Show Impacts", &bShowImpacts, updateCvar, IMPACTS);
 	addOption("Draw Wireframe", &bDrawWireframe, updateCvar, WIREFRAME);
 	addOption("Draw Render Boxes", &bDrawRenderBoxes, updateCvar, RENDERBOXES);
 	addOption("Collide Wireframe", &bCollideWireframe, updateCvar, COLLIDE);
 	addOption("Disable Fog", &bDisableFog, updateCvar, FOG);
+
+	addMenu("Say", SAY, 0);
+	addOption("Visit EZfrags", NULL, Say, (int)"Visit www.EZfrags.co.uk for the finest public & private CS:GO cheats", 0);
+	addOption("noob", NULL, Say, (int)"Stop being a noob! Get good with www.EZfrags.co.uk", 0);
+	addOption("i'm not", NULL, Say, (int)"I'm not using www.EZfrags.co.uk, you're just bad", 0);
+	addOption("pwned", NULL, Say, (int)"You just got pwned by EZfrags, the #1 CS:GO cheat", 0);
+	addOption("if i", NULL, Say, (int)"If I was cheating, I'd use www.EZfrags.co.uk", 0);
+	addOption("do better", NULL, Say, (int)"Think you could do better? Not without www.EZfrags.co.uk", 0);
+	addOption("Custom Entry", NULL, Say, 0, 1);
+
+	addMenu("Namechanger", NAMES, 0);
+	addOption("arpac", NULL, changeName, (int)"arpac", 0);
+	addOption("m0nsterJ", NULL, changeName, (int)"m0nsterJ", 0);
+	addOption("swissguy", NULL, changeName, (int)"swissguy", 0);
+	addOption("badster", NULL, changeName, (int)"badster", 0);
+	addOption("zim", NULL, changeName, (int)"zim", 0);
+	addOption("Your Gamertag", NULL, changeName, 0, 1);
+	addOption("Custom Entry", NULL, changeName, 0, 2);
 
 	//addMenu("Clients", CLIENTS, 0);
 	//addOption("Not Connected", NULL, &playerSub, 0);
